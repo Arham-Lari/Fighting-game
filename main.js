@@ -14,10 +14,20 @@ const ppos={
 
 const player = new Spirit({
     position:ppos,
+    velocity:{
+        y:10,
+        x:0,
+    },
     width:30,
     height:60
 })
 
-console.log(player)
+function anime(){
+    requestAnimationFrame(anime);
+    ctx.fillStyle = "black";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
 
-player.draw();
+    player.update();
+}
+
+anime();
