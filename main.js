@@ -22,10 +22,13 @@ const player = new Spirit({
     height:60
 })
 
+
 function anime(){
     requestAnimationFrame(anime);
     ctx.fillStyle = "black";
     ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    player_movement();
 
     player.update();
 }
