@@ -75,4 +75,10 @@ function player_movement(){
         player.velocity.x = 5;
     }
 
+    if(key.w.ispressed && player.lastkey == 'w' && player.position.y == (canvas.height - player.height)){
+        player.velocity.y = -15;
+    }else if(key.s.ispressed && player.lastkey == 's' && player.position.y != (canvas.height - player.height) ){
+        player.velocity.y = 10;
+    }
+
 }

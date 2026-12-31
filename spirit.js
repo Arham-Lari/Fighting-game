@@ -4,7 +4,7 @@ class Spirit{
         this.velocity = velocity;
         this.width = width;
         this.height = height;
-        this.gravity = 0.2;
+        this.gravity = 0.5;
         this.lastkey = lastkey;
     }
 
