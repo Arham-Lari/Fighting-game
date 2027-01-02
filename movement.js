@@ -35,7 +35,7 @@ window.addEventListener("keydown",(event)=>{
         }
         case 's':{
             key.s.ispressed = true;
-            playe.lastkey = 's';
+            player.lastkey = 's';
             break;
         }
 

@@ -1,5 +1,5 @@
 class Spirit{
-    constructor({position,velocity={x:0,y:0},width,height,lastkey=''}){
+    constructor({position,velocity={x:0,y:0},width,height,lastkey='',attackBox}){
         this.position = position;
         this.velocity = velocity;
         this.width = width;
@@ -7,8 +7,8 @@ class Spirit{
         this.gravity = 0.5;
         this.lastkey = lastkey;
         this.attackBox = {
-            width:40,
-            height:20
+            width:attackBox.width,
+            height:attackBox.height
         }
     }
 
@@ -18,6 +18,13 @@ class Spirit{
 
         ctx.fillStyle = "Green";
         ctx.fillRect(this.position.x,this.position.y,this.attackBox.width,this.attackBox.height)
+    }
+
+    collision(villan){
+       
+        if(this.position.x + this.attackBox.width >= villan.position.x && this.position.x + this.attackBox.width <= villan.position.x + villan.width ){
+            console.log("collision detected")
+        }
     }
 
     update(){

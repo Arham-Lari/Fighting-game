@@ -19,7 +19,11 @@ const player = new Spirit({
         x:0,
     },
     width:30,
-    height:60
+    height:60,
+    attackBox:{
+        width:80,
+        height:20
+    }
 })
 
 const enemy = new Spirit({
@@ -32,7 +36,11 @@ const enemy = new Spirit({
         x:0
     },
     width:30,
-    height:60
+    height:60,
+    attackBox:{
+        width : -80,
+        height : 20
+    }
 })
 
 
@@ -46,6 +54,8 @@ function anime(){
 
     player.update();
     enemy.update();
+
+    player.collision(enemy);
 }
 
 anime();
