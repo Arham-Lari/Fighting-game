@@ -8,7 +8,7 @@ const ctx = canvas.getContext("2d");
 
 const ppos={
     x:40,
-    y:30
+    y:canvas.height
 }
 
 
@@ -22,6 +22,19 @@ const player = new Spirit({
     height:60
 })
 
+const enemy = new Spirit({
+    position:{
+        x:500,
+        y:canvas.height
+    },
+    velocity:{
+        y:10,
+        x:0
+    },
+    width:30,
+    height:60
+})
+
 
 function anime(){
     requestAnimationFrame(anime);
@@ -29,8 +42,10 @@ function anime(){
     ctx.fillRect(0,0,canvas.width,canvas.height);
 
     player_movement();
+    enemy_movement();
 
     player.update();
+    enemy.update();
 }
 
 anime();
